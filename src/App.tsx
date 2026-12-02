@@ -8,8 +8,6 @@ import { useServersQuery } from './hooks/useServersQuery'
 type StatusFilter = 'all' | 'online' | 'offline'
 
 export default function App() {
-  const title = 'PulseOps'
-
   const { data: servers, isFetching, isLoading, isError, error, isRefetchError, refetch } = useServersQuery()
 
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all')
@@ -53,21 +51,26 @@ export default function App() {
 
   return (
     <>
-      <h1>{title}</h1>
-
       <section>
-        <h2>Список серверов</h2>
+        <h1>Список серверов</h1>
 
-        <label>
-          Поиск: <input value={search} onChange={handleChangeInputValue} type="text" />
-        </label>
+        <div className='server-toolbar'>
+          <label>
+            Поиск: <input value={search} onChange={handleChangeInputValue} type="text" />
+          </label>
 
-        <select value={statusFilter} onChange={handleChangeStatusFilter}>
-          <option value="all">Все</option>
-          <option value="online">Онлайн</option>
-          <option value="offline">Офлайн</option>
-        </select>
+          <label>
+            Статус:  
+            <select value={statusFilter} onChange={handleChangeStatusFilter}>
+              <option value="all">Все</option>
+              <option value="online">Онлайн</option>
+              <option value="offline">Офлайн</option>
+            </select>
+          </label>
 
+          <button onClick={handleUpdateServersList} type='button'>Обновить данные</button>
+        </div>
+        
         {
           isLoading
             ? <p>Загрузка..</p>
@@ -75,7 +78,7 @@ export default function App() {
               ? <p>{error.message}</p>
               : filteredData.length === 0 
                 ? <p>Серверы не найдены</p>
-                : <ul>
+                : <ul className='server-list'>
                     {filteredData.map(item => {
                       return (
                         <ServerListItem 
@@ -88,8 +91,7 @@ export default function App() {
                     })}
                   </ul>
         }
-        
-        <button onClick={handleUpdateServersList} type='button'>Обновить данные</button>
+
         {
           !isLoading && isFetching
             ? <p>Обновляем..</p>

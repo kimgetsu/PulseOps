@@ -1,0 +1,80 @@
+.server-toolbar {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.server-toolbar label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #b1b5c4;
+}
+
+.server-toolbar input,
+.server-toolbar select,
+.server-toolbar button {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #333541;
+  border-radius: 8px;
+  background: #1e2029;
+  color: #f3f4f6;
+}
+
+.server-toolbar button {
+  cursor: pointer;
+}
+
+.server-toolbar button:hover {
+  border-color: #c084fc;
+}
+
+.server-list {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  border: 1px solid #333541;
+  border-radius: 12px;
+  background: #1e2029;
+}
+
+.server-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 20px;
+}
+
+.server-item + .server-item {
+  border-top: 1px solid #333541;
+}
+
+.server-item-title {
+  flex: 1;
+  font-weight: 600;
+}
+
+.server-item-status {
+  color: #b1b5c4;
+}
+
+.server-item-link {
+  padding: 10px 0;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .server-toolbar label,
+  .server-toolbar button {
+    width: 100%;
+  }
+
+  .server-item-link {
+    flex-basis: 100%;
+  }
+}

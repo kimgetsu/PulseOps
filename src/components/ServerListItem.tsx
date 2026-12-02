@@ -8,10 +8,10 @@ export type ServerListProps = {
 
 export default function ServerListItem({itemId, title, status}: ServerListProps) {
     return (
-        <li>
-            <p>Название: {title}</p>
-            <p>Статус: {status}</p>
-            <Link href={`/servers/${itemId}`}>Посмотреть детали сервера</Link>
+        <li className="server-item">
+            <p className="server-item-title">Название: {title}</p>
+            <p className="server-item-status">Статус: {status}</p>
+            <Link className="server-item-link" href={`/servers/${itemId}`}>Посмотреть детали сервера</Link>
         </li>
     )
 }
