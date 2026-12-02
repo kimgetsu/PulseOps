@@ -15,7 +15,17 @@ export default function RootLayout( {children}: {children: ReactNode} ) {
         <html lang="ru">
             <body>
                 <Providers>
-                    <div id="root">{children}</div>
+                    
+                    <div id="root">
+                        <header className="app-header">
+                            <span className="app-brand">PulseOps</span>
+                        </header>
+
+                        <main className="app-main">
+                            {children}
+                        </main>
+                    </div>
+
                 </Providers>
             </body>
         </html>
