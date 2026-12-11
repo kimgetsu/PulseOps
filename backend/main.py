@@ -20,7 +20,10 @@ def main() -> None:
         else:
             print(f'Загрузка CPU: {server["cpu_usage"]}%')
 
-        print(get_cpu_status(server['cpu_usage']))
+        try:
+            print(get_cpu_status(server['cpu_usage']))
+        except ValueError as error:
+            print(f'Ошибка ({server["name"]}): {error}')
 
         print()
 
