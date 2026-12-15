@@ -1,14 +1,28 @@
+import json
+from pathlib import Path
+
 from server_types import Server
 from server_metrics import get_cpu_status, get_overloaded_servers
 
 def main() -> None:
     project_name = 'PulseOps'
 
-    servers: list[Server] = [
-        {'name': 'Сервер-1', 'cpu_usage': 52},
-        {'name': 'Сервер-2', 'cpu_usage': 97},
-        {'name': 'Сервер-3', 'cpu_usage': None},
-    ]
+    current_file = Path(__file__)
+    directory = current_file.parent
+    servers_list_path = directory / 'servers.json'
+
+    try:
+        with open(servers_list_path, 'r', encoding='utf-8') as file:
+            servers: list[Server] = json.load(file)
+    except FileNotFoundError:
+        print('Файл servers.json не найден')
+        return
+    except PermissionError:
+        print('Нет доступа к файлу servers.json')
+        return
+    except json.JSONDecodeError:
+        print('Некорректный формат JSON в файле servers.json')
+        return
 
     print(project_name)
 
